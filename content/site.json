@@ -10,13 +10,19 @@
     "siteTitle": "Gilda di Langa",
     "cin": "",
     "seoDescription": {
-      "it": "Gilda di Langa, locazione turistica a Roddi (CN): alloggio intero con camera matrimoniale, soggiorno open space con cucina e terrazza con vista sulle Langhe. Fino a 4 ospiti.",
-      "en": "Gilda di Langa, holiday apartment in Roddi (CN): a whole flat with a double bedroom, open-plan living room with kitchen and a terrace overlooking the Langhe hills. Up to 4 guests.",
-      "de": "Gilda di Langa, Ferienwohnung in Roddi (CN): ganze Wohnung mit Doppelzimmer, offenem Wohnbereich mit Küche und Terrasse mit Blick auf die Langhe. Bis zu 4 Gäste.",
-      "fr": "Gilda di Langa, location de vacances à Roddi (CN) : logement entier avec chambre double, séjour ouvert avec cuisine et terrasse avec vue sur les Langhe. Jusqu'à 4 personnes."
+      "it": "Casa vacanze a Roddi (CN), a pochi minuti da Alba: alloggio intero in mansarda con terrazza vista Langhe, camera matrimoniale, cucina e divano letto. Fino a 4 ospiti. Prenota direttamente con i proprietari.",
+      "en": "Holiday apartment in Roddi, a few minutes from Alba: a whole attic flat with a terrace overlooking the Langhe hills, double bedroom, kitchen and sofa bed. Sleeps 4. Book directly with the owners.",
+      "de": "Ferienwohnung in Roddi, wenige Minuten von Alba: ganze Dachgeschosswohnung mit Terrasse und Blick auf die Langhe, Doppelzimmer, Küche und Schlafsofa. Bis zu 4 Gäste. Direkt bei den Eigentümern buchen.",
+      "fr": "Location de vacances à Roddi, à quelques minutes d'Alba : logement entier sous les toits avec terrasse face aux collines des Langhe, chambre double, cuisine et canapé-lit. Jusqu'à 4 personnes. Réservez directement auprès des propriétaires."
     },
     "accentColor": "#8C3B3B",
-    "cir": ""
+    "cir": "",
+    "seoTitle": {
+      "it": "Gilda di Langa – Casa vacanze a Roddi, vicino ad Alba (Langhe)",
+      "en": "Gilda di Langa – Holiday apartment in Roddi near Alba, Langhe (Piedmont)",
+      "de": "Gilda di Langa – Ferienwohnung in Roddi bei Alba, Langhe (Piemont)",
+      "fr": "Gilda di Langa – Location de vacances à Roddi près d'Alba, Langhe (Piémont)"
+    }
   },
   "labels": {
     "navHouse": {
