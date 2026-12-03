@@ -67,7 +67,10 @@ async function detectCountry() {
   return '';
 }
 const IS_BOT = /bot|crawl|spider|slurp|google|bing|yandex|duckduck|baidu|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent);
+// Language from the address (/en/, /de/ ...), set by the server
+const PATH_LANG = document.documentElement.dataset.pathLang || '';
 function pickLanguage(country) {
+  if (PATH_LANG && langs().includes(PATH_LANG)) return PATH_LANG; // the address decides
   if (IS_BOT) return mainLang(); // Google & link previews always get the main language
   const ok = l => l && langs().includes(l);
   let saved = ''; try { saved = localStorage.getItem('lang') || ''; } catch (_) {}
@@ -84,6 +87,14 @@ function setLang(l, remember) {
   lang = l;
   if (remember) { try { localStorage.setItem('lang', l); } catch (_) {} }
   render();
+  syncUrl();
+}
+// Keep the address in step with the language shown (/, /en/, /de/ ...)
+function syncUrl() {
+  if (editing || location.pathname.replace(/\/$/, '') === '/admin' || !history.replaceState) return;
+  if (!/^\/([a-z]{2}\/?)?$/.test(location.pathname)) return;
+  const want = lang === mainLang() ? '/' : `/${lang}/`;
+  if (location.pathname !== want) history.replaceState(null, '', want + location.hash);
 }
 
 const ICONS = {
@@ -193,7 +204,7 @@ const addBtn = (list, label) => editing ? `<button class="add-btn" data-add="${l
 
 function render() {
   const d = data;
-  document.title = tx('meta.siteTitle') || 'Holiday home';
+  document.title = tx('meta.seoTitle') || tx('meta.siteTitle') || 'Holiday home';
   document.querySelector('meta[name="description"]').content = tx('meta.seoDescription');
   document.documentElement.lang = lang;
   document.documentElement.dir = ['ar', 'he'].includes(lang) ? 'rtl' : 'ltr';
@@ -318,6 +329,8 @@ function render() {
     el.href = url;
     if (/^https?:/i.test(url)) { el.target = '_blank'; el.rel = 'noopener'; } else { el.removeAttribute('target'); }
   });
+  document.querySelector('.hero-img').alt = `${tx('meta.siteTitle')} – ${tx('gallery.0.caption') || tx('hero.title')}`;
+  document.querySelector('.about-img').alt = tx('about.heading');
   document.querySelectorAll('[data-src]').forEach(el => {
     const src = get(d, el.dataset.src);
     if (src) { el.src = src; el.classList.remove('empty'); } else { el.removeAttribute('src'); el.classList.add('empty'); }
@@ -579,7 +592,7 @@ function renderLanguageUI() {
   $('lang').style.display = list.length > 1 ? '' : 'none';
   $('lang-current').textContent = lang.toUpperCase();
   $('lang-menu').innerHTML = list.map(l =>
-    `<button data-lang="${l}" class="${l === lang ? 'on' : ''}">${LANG_NAMES[l] || l}</button>`).join('');
+    `<a href="${l === mainLang() ? '/' : `/${l}/`}" hreflang="${l}" data-lang="${l}" class="${l === lang ? 'on' : ''}">${LANG_NAMES[l] || l}</a>`).join('');
   $('edit-lang').innerHTML = list.map(l =>
     `<option value="${l}" ${l === lang ? 'selected' : ''}>✎ ${LANG_NAMES[l] || l}${l === mainLang() ? ' (principale)' : ''}</option>`).join('');
   $('lang-checks').innerHTML = Object.entries(LANG_NAMES).map(([l, n]) =>
@@ -642,6 +655,7 @@ $('privacy').addEventListener('click', e => { if (e.target.id === 'privacy') $('
   data = content;
   lang = pickLanguage(country);
   render();
+  syncUrl();
   if (!getConsent() && !IS_BOT && location.pathname.replace(/\/$/, '') !== '/admin') setTimeout(showBanner, 600);
 
   if (location.pathname.replace(/\/$/, '') === '/admin') {

@@ -92,3 +92,5 @@ body.editing .w { opacity: 1 !important; transform: none !important; filter: non
 body.editing .btn, body.editing .btn svg { animation: none !important; }
 body.editing .g-item img, body.editing .about-img { opacity: 1 !important; transform: none !important; }
 body.editing .mobile-bar { transform: none; }
+
+@media (prefers-reduced-motion: no-preference) { .lang-menu a { transition: background .2s, padding .2s; } .lang-menu a:hover { padding-left: 16px; } }
